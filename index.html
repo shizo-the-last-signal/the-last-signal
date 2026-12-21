@@ -52,4 +52,40 @@ document.addEventListener("DOMContentLoaded", () => {
   keyInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") keyButton.click();
   });
+
+  // Final transmission countdown: April 30, 2027
+  const countdown = document.getElementById("countdown");
+  const targetDate = new Date(2027, 3, 30, 0, 0, 0).getTime();
+
+  function updateCountdown() {
+    if (!countdown) return;
+
+    const distance = targetDate - Date.now();
+
+    if (distance <= 0) {
+      countdown.innerHTML =
+        "<div class='countdown-ended'>THE SIGNAL IS HERE.</div>";
+      return;
+    }
+
+    const days = Math.floor(distance / 86400000);
+    const hours = Math.floor((distance % 86400000) / 3600000);
+    const minutes = Math.floor((distance % 3600000) / 60000);
+    const seconds = Math.floor((distance % 60000) / 1000);
+
+    document.getElementById("days").textContent =
+      String(days).padStart(3, "0");
+
+    document.getElementById("hours").textContent =
+      String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+      String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+      String(seconds).padStart(2, "0");
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
 });
