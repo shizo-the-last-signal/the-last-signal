@@ -1,91 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>THE LAST SIGNAL // ARCHIVE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
 
-document.addEventListener("DOMContentLoaded", () => {
-  const destinationInput = document.getElementById("destination");
-  const destinationButton = document.getElementById("check-destination");
-  const destinationFeedback = document.getElementById("destination-feedback");
-  const telegramLink = document.getElementById("telegram-one");
+  <main class="shell">
+    <header class="topline">
+      <span>INDEPENDENT SIGNAL ARCHIVE</span>
+      <span id="clock">04:30:27</span>
+    </header>
 
-  const keyInput = document.getElementById("key");
-  const keyButton = document.getElementById("check-key");
-  const keyFeedback = document.getElementById("key-feedback");
-  const decodedMessage = document.getElementById("decoded-message");
-  const nextStage = document.getElementById("next-stage");
+    <section class="hero">
+      <p class="eyebrow">TRANSMISSION // 001-002</p>
+      <h1>THE LAST<br><em>SIGNAL</em></h1>
+      <div class="sigil" aria-hidden="true">
+        <svg viewBox="0 0 180 180" role="presentation">
+          <circle cx="90" cy="90" r="67"/>
+          <circle cx="90" cy="90" r="48"/>
+          <path d="M90 25V155M25 90H155M43 43L137 137M137 43L43 137"/>
+          <path d="M90 25L101 54L90 67L79 54Z M155 90L126 101L113 90L126 79Z M90 155L79 126L90 113L101 126Z M25 90L54 79L67 90L54 101Z"/>
+          <circle cx="90" cy="90" r="8"/>
+          <path d="M90 5V25M90 155V175M5 90H25M155 90H175"/>
+        </svg>
+      </div>
+      <div class="status"><i></i><span>SIGNAL DETECTED</span><span class="status-right">SOURCE UNKNOWN</span></div>
+      <p class="intro">You were not meant to find this archive.<br>Now that you have, do not leave it unfinished.</p>
+    </section>
 
-  // Stage 1: verify recovered Telegram address
-  destinationButton.addEventListener("click", () => {
-    const answer = destinationInput.value.trim();
-    const correct = "https://t.me/+-JhKQrM4AEAyNzNi";
+    <section class="countdown-panel">
+      <p class="eyebrow">FINAL TRANSMISSION // COUNTDOWN</p>
+      <div id="countdown">
+        <div><span id="days">000</span><small>DAYS</small></div>
+        <div><span id="hours">00</span><small>HOURS</small></div>
+        <div><span id="minutes">00</span><small>MINUTES</small></div>
+        <div><span id="seconds">00</span><small>SECONDS</small></div>
+      </div>
+      <p class="countdown-warning">THE SIGNAL WILL RETURN.</p>
+    </section>
 
-    if (answer === correct) {
-      destinationFeedback.textContent = "TRACE VERIFIED. DESTINATION RECOVERED.";
-      destinationFeedback.classList.add("success");
-      telegramLink.classList.remove("hidden");
-    } else {
-      destinationFeedback.textContent = "TRACE REJECTED. THE ADDRESS IS INCORRECT.";
-      destinationFeedback.classList.remove("success");
-      telegramLink.classList.add("hidden");
-    }
-  });
+    <section class="panel" id="stage-one">
+      <div class="panel-head"><span>01 / ACCESS TRACE</span><span>LOCKED</span></div>
+      <p class="small-label">RECOVER THE DESTINATION</p>
+      <p class="cipher">jwvsu://w.oh/+-LkMTtP4CHCbPcPl</p>
+      <p class="hint">The first shift is two. The next is three. Repeat. Ignore anything that is not a letter.</p>
+      <label for="destination">DECODED ADDRESS</label>
+      <input id="destination" type="text" autocomplete="off" spellcheck="false" placeholder="https://t.me/...">
+      <button id="check-destination" type="button">VERIFY TRACE</button>
+      <p class="feedback" id="destination-feedback" aria-live="polite"></p>
+      <a class="reveal-link hidden" id="telegram-one" href="https://t.me/+-JhKQrM4AEAyNzNi" target="_blank" rel="noopener">OPEN CHANNEL 01 ↗</a>
+    </section>
 
-  // Stage 2: verify Vigenere key
-  keyButton.addEventListener("click", () => {
-    const answer = keyInput.value.trim().toUpperCase();
+    <section class="panel" id="stage-two">
+      <div class="panel-head"><span>02 / PATTERN RECOGNITION</span><span>ENCRYPTED</span></div>
+      <p class="small-label">RECOVERED MESSAGE</p>
+      <pre class="cipher-block">VPG SLGPIN WDS PMXEU A XWKCH. IV ECS D PCBVEUN NMHT LN VPG DDRM. NQUU MCZMS SOKVV TR TJM FAWE. VPG LDSV LQOU ORMPS ZHGV AOX RGIF TKE CJUEQCG, VQT WHG UGSVAIM. TEPEOJGR: 04.30.27.</pre>
+      <p class="hint">The key is not a number. It has six letters. Look at the insect that watches over this archive.</p>
+      <label for="key">KEY</label>
+      <input id="key" type="text" maxlength="32" autocomplete="off" spellcheck="false" placeholder="ENTER KEY">
+      <button id="check-key" type="button">DECRYPT MESSAGE</button>
+      <p class="feedback" id="key-feedback" aria-live="polite"></p>
+      <div class="decoded hidden" id="decoded-message">
+        <p class="small-label">MESSAGE RECOVERED</p>
+        <p>THE SIGNAL WAS NEVER A VOICE. IT WAS A PATTERN LEFT IN THE DARK. FOUR MARKS POINT TO THE DATE. THE LAST DOOR OPENS WHEN YOU READ THE ABSENCE, NOT THE MESSAGE. REMEMBER: 04.30.27.</p>
+      </div>
+      <div class="next-stage hidden" id="next-stage">
+        <p class="small-label">INCOMING TRANSMISSION // 003</p>
+        <p class="next-warning">YOU WERE NOT THE FIRST TO RECEIVE THIS.</p>
+        <p class="hint">The next channel is open. Do not expect an explanation.</p>
+        <a class="reveal-link" href="https://t.me/+As0BpsRbugM0NTRi" target="_blank" rel="noopener">ENTER CHANNEL 02 ↗</a>
+      </div>
+    </section>
 
-    if (answer === "CICADA") {
-      keyFeedback.textContent = "KEY ACCEPTED. MESSAGE RECOVERED.";
-      keyFeedback.classList.add("success");
-      decodedMessage.classList.remove("hidden");
-      nextStage.classList.remove("hidden");
-    } else {
-      keyFeedback.textContent = "ACCESS DENIED. WRONG PATTERN.";
-      keyFeedback.classList.remove("success");
-      decodedMessage.classList.add("hidden");
-      nextStage.classList.add("hidden");
-    }
-  });
-
-  // Allow Enter key
-  destinationInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") destinationButton.click();
-  });
-
-  keyInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") keyButton.click();
-  });
-
-  // Final transmission countdown: April 30, 2027
-  const countdown = document.getElementById("countdown");
-  const targetDate = new Date(2027, 3, 30, 0, 0, 0).getTime();
-
-  function updateCountdown() {
-    if (!countdown) return;
-
-    const distance = targetDate - Date.now();
-
-    if (distance <= 0) {
-      countdown.innerHTML =
-        "<div class='countdown-ended'>THE SIGNAL IS HERE.</div>";
-      return;
-    }
-
-    const days = Math.floor(distance / 86400000);
-    const hours = Math.floor((distance % 86400000) / 3600000);
-    const minutes = Math.floor((distance % 3600000) / 60000);
-    const seconds = Math.floor((distance % 60000) / 1000);
-
-    document.getElementById("days").textContent =
-      String(days).padStart(3, "0");
-
-    document.getElementById("hours").textContent =
-      String(hours).padStart(2, "0");
-
-    document.getElementById("minutes").textContent =
-      String(minutes).padStart(2, "0");
-
-    document.getElementById("seconds").textContent =
-      String(seconds).padStart(2, "0");
-  }
-
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-});
+    <footer>
+      <span>ARCHIVE NODE: 04.30.27</span>
+      <span>DO NOT TRUST THE SILENCE</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
