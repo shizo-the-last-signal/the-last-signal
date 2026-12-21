@@ -1,26 +1,16 @@
 # THE LAST SIGNAL
 
-A two-stage, static ARG-style puzzle for GitHub Pages.
+A two-stage static ARG-style puzzle for GitHub Pages.
 
-## Files
-- `index.html` — both stages and page structure
-- `style.css` — monochrome analog-horror visual design
-- `script.js` — answer checks and reveal behavior
-- `PRIVATE_SOLUTION.txt` — organizer-only answer key; **do not publish this file**
+## Publish
+1. Upload `index.html`, `style.css`, `script.js`, and `README.md` to the root of the repository.
+2. Open **Settings → Pages**.
+3. Set **Deploy from a branch**, branch `main`, folder `/(root)`.
+4. Save and wait for GitHub Pages to publish.
 
-## Publish with GitHub Pages
-1. Create a public GitHub repository, for example `the-last-signal`.
-2. Upload `index.html`, `style.css`, and `script.js` to the repository root.
-3. Do **not** upload `PRIVATE_SOLUTION.txt`.
-4. Open **Settings → Pages**.
-5. Under Build and deployment, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
-6. Wait for the Pages URL, usually `https://USERNAME.github.io/REPOSITORY/`.
-7. Put that URL in the Steam profile as the first entry point.
+## Updated route
+After the player enters the Vigenère key `CICADA`, the page reveals the decoded message and a link to Telegram channel 02:
+`https://t.me/+As0BpsRbugM0NTRi`
 
-## Puzzle flow
-- Stage 1: the visitor reverses alternating Caesar shifts (-2, -3) to recover the Telegram invite URL.
-- Stage 2: after visiting Telegram, the visitor returns to the page and enters the six-letter insect name `CICADA` to reveal the Vigenère plaintext.
-- Stage 2 clue: the insect in the profile image; its name has six letters.
-
-## Important limitation
-This is an atmospheric puzzle, not secure access control. The expected answers and reveal text are in `script.js`, so a technically skilled visitor or AI can inspect the source and bypass the steps. GitHub Pages is static hosting and cannot safely hide secrets. For a casual 10–15 minute puzzle, this is acceptable; do not put private information or anything sensitive in the page.
+## Important
+GitHub Pages is static hosting. The key check and destination URL are present in client-side JavaScript/HTML and can be inspected by technically skilled players. This hides the link from the normal page flow, not from source-code inspection. Do not store private or sensitive information here.

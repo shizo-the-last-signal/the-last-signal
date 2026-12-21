@@ -1,34 +1,53 @@
-const TELEGRAM = "https://t.me/+-JhKQrM4AEAyNzNi";
-const EXPECTED_STAGE1 = "https://t.me/+-JhKQrM4AEAyNzNi";
-const STAGE2_KEY = "CICADA";
-const STAGE2_PLAINTEXT = "THE SIGNAL WAS NEVER A VOICE. IT WAS A PATTERN LEFT IN THE DARK. FOUR MARKS POINT TO THE DATE. THE LAST DOOR OPENS WHEN YOU READ THE ABSENCE, NOT THE MESSAGE. REMEMBER: 04.30.27.";
+const expectedAddress = "https://t.me/+-JhKQrM4AEAyNzNi";
 
-const $ = (id) => document.getElementById(id);
-function normalizeAddress(value) {
-  return value.trim().replace(/\s+/g, "").replace(/\/+$/, "");
+const destinationInput = document.getElementById("destination");
+const destinationFeedback = document.getElementById("destination-feedback");
+const telegramOne = document.getElementById("telegram-one");
+
+document.getElementById("check-destination").addEventListener("click", () => {
+  const value = destinationInput.value.trim().replace(/\/$/, "");
+  const expected = expectedAddress.replace(/\/$/, "");
+  if (value === expected) {
+    destinationFeedback.textContent = "TRACE CONFIRMED. CHANNEL FOUND.";
+    telegramOne.classList.remove("hidden");
+  } else {
+    destinationFeedback.textContent = "NO MATCH. THE TRACE IS STILL BROKEN.";
+    telegramOne.classList.add("hidden");
+  }
+});
+
+const keyInput = document.getElementById("key");
+const keyFeedback = document.getElementById("key-feedback");
+const decodedMessage = document.getElementById("decoded-message");
+const nextStage = document.getElementById("next-stage");
+
+function decryptVigenere(cipher, key) {
+  let index = 0;
+  return cipher.replace(/[A-Z]/g, (char) => {
+    const shift = key.charCodeAt(index % key.length) - 65;
+    index++;
+    return String.fromCharCode(((char.charCodeAt(0) - 65 - shift + 26) % 26) + 65);
+  });
 }
-$("stage1submit").addEventListener("click", () => {
-  const answer = normalizeAddress($("stage1answer").value);
-  if (answer === EXPECTED_STAGE1) {
-    $("stage1feedback").textContent = "";
-    $("stage1success").classList.remove("hidden");
-    $("telegramLink").href = TELEGRAM;
-  } else {
-    $("stage1feedback").textContent = "ADDRESS REJECTED. CHECK THE DIRECTION OF EACH MOVEMENT.";
-  }
-});
-$("stage1answer").addEventListener("keydown", e => { if(e.key === "Enter") $("stage1submit").click(); });
 
-$("stage2submit").addEventListener("click", () => {
-  const key = $("stage2answer").value.trim().toUpperCase();
-  if (key === STAGE2_KEY) {
-    $("stage2feedback").textContent = "";
-    $("stage-two").classList.add("unsealed");
-    $("lockmark").textContent = "◉";
-    $("finalReveal").classList.remove("hidden");
-    $("plaintext").textContent = STAGE2_PLAINTEXT;
+document.getElementById("check-key").addEventListener("click", () => {
+  const key = keyInput.value.trim().toUpperCase();
+  if (key === "CICADA") {
+    keyFeedback.textContent = "DECRYPTION COMPLETE. SECONDARY CHANNEL DETECTED.";
+    decodedMessage.classList.remove("hidden");
+    nextStage.classList.remove("hidden");
   } else {
-    $("stage2feedback").textContent = "THE ARCHIVE DOES NOT RECOGNIZE THAT NAME.";
+    keyFeedback.textContent = "KEY REJECTED. THE PATTERN DOES NOT MATCH.";
+    decodedMessage.classList.add("hidden");
+    nextStage.classList.add("hidden");
   }
 });
-$("stage2answer").addEventListener("keydown", e => { if(e.key === "Enter") $("stage2submit").click(); });
+
+[keyInput, destinationInput].forEach((input) => {
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      const button = input.id === "key" ? document.getElementById("check-key") : document.getElementById("check-destination");
+      button.click();
+    }
+  });
+});
