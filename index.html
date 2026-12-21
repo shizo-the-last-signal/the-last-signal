@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050607">
+  <meta name="description" content="THE LAST SIGNAL — an abandoned transmission.">
+  <title>THE LAST SIGNAL // 04.30.27</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./">TLS<span>//</span>04.30.27</a>
+    <div class="status"><i></i> SIGNAL DETECTED</div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">UNIDENTIFIED TRANSMISSION · ARCHIVE 000</p>
+      <h1>THE LAST<br><em>SIGNAL</em></h1>
+      <p class="lead">You were not invited. Yet the signal reached you.</p>
+      <div class="rule"></div>
+      <p class="warning">Do not assume that everything here was meant to be found.</p>
+    </section>
+
+    <section class="panel" id="stage-one">
+      <div class="panel-head"><span>STAGE 01</span><span>THE INVITATION</span><span class="muted">[01/02]</span></div>
+      <h2>Find the address.</h2>
+      <p class="bodycopy">The message below is not random. Every letter has moved. The movement alternates. Punctuation has not.</p>
+      <div class="cipher-label">RECOVERED STRING</div>
+      <pre class="cipher" id="stage1cipher">jwvsu://w.oh/+-LkMTtP4CHCbPcPl</pre>
+      <p class="hintline">Two steps forward. Then three. Repeat until the alphabet ends.</p>
+      <label for="stage1answer">DECODED ADDRESS</label>
+      <input id="stage1answer" autocomplete="off" spellcheck="false" placeholder="https://..." />
+      <button id="stage1submit">VERIFY ADDRESS <span>↗</span></button>
+      <p class="feedback" id="stage1feedback" aria-live="polite"></p>
+      <div class="unlocked hidden" id="stage1success">
+        <p class="success-title">ADDRESS RECOGNIZED</p>
+        <p>The first door is outside this archive. Follow the recovered address. A second fragment is waiting in the Telegram channel.</p>
+        <a id="telegramLink" href="https://t.me/+-JhKQrM4AEAyNzNi" target="_blank" rel="noopener">OPEN THE CHANNEL ↗</a>
+        <p class="small-note">When you find the next fragment, return here. The archive will ask for the six-letter key.</p>
+      </div>
+    </section>
+
+    <section class="panel locked" id="stage-two">
+      <div class="panel-head"><span>STAGE 02</span><span>THE TRANSMISSION</span><span class="muted">[02/02]</span></div>
+      <div class="lockmark" id="lockmark">▣</div>
+      <h2>The second voice.</h2>
+      <p class="bodycopy">A fragment has been recovered. The insect in the first image is not decoration. Its name is the key.</p>
+      <div class="cipher-label">ENCRYPTED FRAGMENT · VIGENÈRE</div>
+      <pre class="cipher" id="stage2cipher">VPG SLGPIN WDS PMXEU A XWKCH. IV ECS D PCBVEUN NMHT LN VPG DDRM. NQUU MCZMS SOKVV TR TJM FAWE. VPG LDSV LQOU ORMPS ZHGV AOX RGIF TKE CJUEQCG, VQT WHG UGSVAIM. TEPEOJGR: 04.30.27.</pre>
+      <p class="hintline">Six letters. One insect. Repeat the key across the alphabet.</p>
+      <label for="stage2answer">SIX-LETTER KEY</label>
+      <input id="stage2answer" autocomplete="off" spellcheck="false" placeholder="_ _ _ _ _ _" maxlength="20" />
+      <button id="stage2submit">DECRYPT FRAGMENT <span>↗</span></button>
+      <p class="feedback" id="stage2feedback" aria-live="polite"></p>
+      <div class="reveal hidden" id="finalReveal">
+        <p class="success-title">FRAGMENT RESTORED</p>
+        <pre id="plaintext"></pre>
+        <p class="closing">END OF TRANSMISSION?<br><span>04.30.27</span></p>
+      </div>
+    </section>
+
+    <footer>
+      <span>ARCHIVE STATUS: INCOMPLETE</span>
+      <span>NO SENDER IDENTIFIED</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
